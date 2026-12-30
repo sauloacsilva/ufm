@@ -22,7 +22,9 @@ banner.insertAdjacentHTML('afterbegin', `<header>
 </header>`)
 document.body.insertAdjacentHTML('beforeend',`<footer><img src="logos.png" alt="UFM, CGDE, GRE Metropolitana Norte e Secretaria de Educação do Governo de Pernambuco"></footer>`)
 const files = areas.map(([name])=>normalize(name).replaceAll(' ','-')+'.html')
-const file = location.pathname.split('/').pop() || 'index.html'
+// O Pages remove a extensão .html ao redirecionar os links internos.
+const slug = location.pathname.split('/').pop() || 'index'
+const file = slug.endsWith('.html') ? slug : slug + '.html'
 const area = files.indexOf(file)
 const main = document.querySelector('main')
 const toggle = document.querySelector('#toggle')
