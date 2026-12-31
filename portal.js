@@ -1,5 +1,9 @@
 const types = ['Formação','Plano de aula','Sugestão metodológica']
 const items = areas.flatMap(([area,icon,...entries],a)=>entries.map(([title,body],i)=>({id:a*3+i,a,area,title,body,type:types[i]})))
+const mathArea=areas.findIndex(([name])=>name==='Matemática')
+for(const entry of formacoesMatematica){
+  items.push({...entry,a:mathArea,area:'Matemática',type:'Formação',year:2026})
+}
 const storageKey = 'ufm.salvos'
 let saved = new Set()
 try { saved = new Set(JSON.parse(localStorage.getItem(storageKey))) } catch {}
@@ -48,9 +52,27 @@ toggle.onclick=()=>menu(toggle.getAttribute('aria-expanded')!=='true')
 document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){menu(false);toggle.focus()}})
 const iconFor=i=>`<svg aria-hidden="true" viewBox="0 0 64 64">${areas[i][1]}</svg>`
+function renderFormations(){
+  main.innerHTML='<a class="back" href="index.html#areas">← Todas as áreas</a><h2>Formações de 2026</h2>'+
+    '<div class="tools formations">'+formacoesMatematica.map(m=>`
+    <article id="material-${m.id}">
+      <div class="tool-title">
+        ${iconFor(mathArea)}
+        <div><small>Matemática · 2026</small><h3>${m.edition} Formação</h3></div>
+      </div>
+      <div class="tool-body">
+        ${m.image ? `<img src="${m.image}" alt="Capa da formação sobre ${m.title}">` :
+          '<div class="restricted"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Acesso com login</div>'}
+        <p>${m.image ? '<strong>'+m.title+'</strong>':' '}${m.body}</p>
+        <button data-save="${m.id}"></button>
+        <a href="${m.url}" target="_blank" rel="noopener noreferrer" aria-label="Acessar material completo da ${m.edition} Formação">Acessar material completo</a>
+      </div>
+    </article>`).join('')+'</div>'
+}
 function renderArea(){
   document.querySelector('.heading').insertAdjacentHTML('beforeend',iconFor(area))
-  main.innerHTML=`<a class="back" href="index.html#areas">← Todas as áreas</a>`+
+  if(area===mathArea)renderFormations()
+  else main.innerHTML=`<a class="back" href="index.html#areas">← Todas as áreas</a>`+
     items.filter(m=>m.a===area).map(m=>`
     <article id="material-${m.id}">
       <small>${m.type} · Exemplo</small>
@@ -89,7 +111,7 @@ function directory(state){
   main.innerHTML=`<div class="filters">
     <input type="search" aria-label="Buscar" placeholder="Buscar por tema ou área…">
     <select aria-label="${suggestions?'Área':'Tipo de material'}"><option value="">${suggestions?'Todas as áreas':'Todos os tipos'}</option>
-    ${(suggestions?areas.map(a=>a[0]):types).map(t=>'<option>'+t+'</option>').join('')}</select></div>
+    ${(suggestions?areas.filter(a=>a.length>4).map(a=>a[0]):types).map(t=>'<option>'+t+'</option>').join('')}</select></div>
     <div id="results" aria-live="polite"></div>`
   const input=main.querySelector('input')
   const select=main.querySelector('select')
@@ -98,10 +120,10 @@ function directory(state){
   function refresh(){
     const matches=items.filter(m=>(!favorites||saved.has(m.id)) && (!suggestions||m.type===types[2]) &&
       (!select.value||select.value===(suggestions?m.area:m.type)) &&
-      normalize([m.area,m.type,m.title,m.body].join(' ')).includes(normalize(input.value)))
+      normalize([m.area,m.edition,m.type,m.year,m.title,m.body].join(' ')).includes(normalize(input.value)))
     main.querySelector('#results').innerHTML=matches.map(m=>
-      `<a class="row" href="${pageURL(files[m.a])}#material-${m.id}">${iconFor(m.a)}<div><small>${m.area} · ${m.type}</small>${m.title}</div>${arrow}</a>`).join('')||
-      (favorites&&!saved.size?'<p>Use “Salvar” na página de uma disciplina para reunir seus materiais aqui.</p><a class="back" href="index.html#areas">Explorar áreas →</a>':'<p>Nenhum material encontrado. Experimente outro termo ou filtro.</p>')
+      `<a class="row" href="${pageURL(files[m.a])}#material-${m.id}">${iconFor(m.a)}<div><small>${m.area} · ${m.year ? m.edition+' Formação de '+m.year : m.type}</small>${m.title}</div>${arrow}</a>`).join('')||
+      (favorites&&!items.some(m=>saved.has(m.id))?'<p>Use “Salvar” na página de uma disciplina para reunir seus materiais aqui.</p><a class="back" href="index.html#areas">Explorar áreas →</a>':'<p>Nenhum material encontrado. Experimente outro termo ou filtro.</p>')
   }
   input.oninput=select.onchange=refresh
   refresh()

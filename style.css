@@ -203,3 +203,13 @@ body:has(.tools) h1{font-size:clamp(36px,3.4vw,60px);margin-top:12px}
   .tool-title{gap:10px;padding-block:18px}
   .tool-title svg{width:28px}
 }
+.math-page{padding:32px max(5vw,(100% - 1460px)/2) 52px;background:#f0f2f8;color:#24295c}
+.math-page>h2{margin:26px 0;font-size:clamp(24px,2vw,36px)}
+.formations{padding:0}
+.formations .tool-title h3{margin:4px 0 0;font-size:24px}
+.formations strong{display:block;color:var(--accent);margin-bottom:8px}
+.formations button{justify-self:start;color:var(--accent);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.restricted{display:grid;place-content:center;justify-items:center;gap:12px;aspect-ratio:1.78;background:#eff1fa;border-radius:9px;color:var(--accent);font-weight:650}
+.restricted svg{width:40px;height:40px}
+@media(min-width:1001px){.restricted{margin-top:var(--pad)}}
+@media(max-width:1000px){.formations{justify-content:start}}

@@ -1,4 +1,4 @@
-// Cada área contém nome, desenho do ícone e três pares de título e texto.
+// Cada área contém nome, desenho do ícone e, quando houver, exemplos de materiais.
 const areas = [
 ['Português',
 '<path d="M32 17Q20 9 5 13v37q15-4 27 4 12-8 27-4V13q-15-4-27 4v37M12 22l13 2m-13 6 13 2m-13 6 13 2m14-16 13-2m-13 10 13-2m-13 10 13-2"/>',
@@ -7,9 +7,7 @@ const areas = [
 ['Diário de duas colunas','Divida a página entre “Trecho do texto” e “O que pensei”. Modele uma anotação em voz alta. Na roda de leitura, compare interpretações diferentes do mesmo trecho e retome as palavras que deram origem a cada uma.']],
 ['Matemática',
 '<rect x="8" y="6" width="48" height="52" rx="6"/><path d="M32 6v52M8 32h48M14 19h12m-6-6v12m18-6h12M16 41l8 8m0-8-8 8m22-6h12m-12 5h12"/>',
-['Estratégias de cálculo mental','Proponha 48 + 37 ao grupo. Registrem maneiras de calcular sem armar a conta. Comparem a decomposição em dezenas com a compensação de duas unidades. Planejem uma pergunta que torne visível por que a soma se conserva.'],
-['Frações com tiras de papel','Distribua três tiras iguais. Peça que dobrem uma ao meio, outra em quatro e a última em oito partes iguais. Alinhem as tiras e pintem comprimentos equivalentes a um meio. Para concluir, peça uma representação de três quartos em oitavos.'],
-['Galeria de soluções','Exponha três resoluções anônimas de um problema. Cada grupo deixa uma pergunta e identifica uma etapa que compreendeu. Na discussão, compare os caminhos e peça uma forma de conferir o resultado.']],
+],
 ['Inglês',
 '<path d="M36 41H23L10 52l2-13Q5 36 5 29V18Q5 9 15 9h24q9 0 9 9v6M14 32l7-14 7 14m-11-5h8"/><path d="M44 25h7q9 0 9 9v8q0 6-5 8l2 8-10-7h-4q-9 0-9-9v-8q0-9 10-9Z M40 34h14m-7-4v4m4 0q-2 9-10 11m2-8q3 6 10 8"/>',
 ['Apoios para a fala','Em duplas, simulem uma entrevista sobre preferências. Repitam a tarefa com cartões de imagens e inícios de frases. Identifiquem qual apoio ajudou a manter a conversa e planejem quando retirá-lo.'],
@@ -50,4 +48,29 @@ const areas = [
 ['Projetos interdisciplinares','Escolham um problema observado na escola. Cada área propõe uma pergunta e uma evidência de aprendizagem. Reúnam as contribuições em um produto comum e negociem dois critérios para avaliá-lo.'],
 ['Menos desperdício na escola','Mapeiem onde sobram folhas de papel. Em equipes, estimem a quantidade descartada em um dia e criem uma proposta de reúso. Apresentem as ideias e escolham uma para testar durante uma semana. Comparem os registros.'],
 ['Estações de projeto','Monte três estações para investigar, criar e revisar uma ideia. Os grupos circulam deixando um registro em cada etapa. Na volta, cada equipe escolhe uma sugestão recebida e explica como vai incorporá-la.']]
+]
+
+const formacoesMatematica = [
+  {
+    "id": 202601,
+    "edition": "I",
+    "title": "I Formação de Matemática",
+    "body": "Para abrir a formação, entre com sua conta institucional @adm.educacao.pe.gov.br.",
+    "url": "https://script.google.com/a/adm.educacao.pe.gov.br/macros/s/AKfycbyfyIAy8MtVjmLo3trRUHT7VVaTJZNu22s3epWtleSiiA6z7G5nMIh5LRLISIhvgp25/exec?page=index"
+  },
+  {
+    "id": 202602,
+    "edition": "II",
+    "title": "Elaboração de itens",
+    "body": "O encontro abordou a estrutura de itens de avaliação e apresentou uma experiência com robótica e Matemática. A pauta incluiu o uso do banco de questões, de simulados e de planilhas de correção.",
+    "url": "https://drive.google.com/file/d/1gxApIRwy8GV67nOuyY9hoAoevsckRvQY/view?usp=drive_link",
+    "image": "matematica-2026-ii.webp"
+  },
+  {
+    "id": 202603,
+    "edition": "III",
+    "title": "III Formação de Matemática",
+    "body": "Entre no Google Drive com uma conta que tenha acesso ao arquivo da formação.",
+    "url": "https://drive.google.com/file/d/1vKpZIcb72CGfJsr4NDnC7BWcfKc8-QNI/view?usp=drive_link"
+  }
 ]
