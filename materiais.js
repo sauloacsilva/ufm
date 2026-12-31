@@ -54,9 +54,10 @@ const formacoesMatematica = [
   {
     "id": 202601,
     "edition": "I",
-    "title": "I Formação de Matemática",
-    "body": "Para abrir a formação, entre com sua conta institucional @adm.educacao.pe.gov.br.",
-    "url": "https://script.google.com/a/adm.educacao.pe.gov.br/macros/s/AKfycbyfyIAy8MtVjmLo3trRUHT7VVaTJZNu22s3epWtleSiiA6z7G5nMIh5LRLISIhvgp25/exec?page=index"
+    "title": "Avaliação e proficiência",
+    "body": "A formação relacionou a Teoria de Resposta ao Item (TRI) e a Taxonomia de Bloom ao planejamento da recomposição das aprendizagens. O encontro incluiu uma sequência sobre áreas de figuras planas e uma oficina com Plickers.",
+    "url": "https://script.google.com/a/adm.educacao.pe.gov.br/macros/s/AKfycbyfyIAy8MtVjmLo3trRUHT7VVaTJZNu22s3epWtleSiiA6z7G5nMIh5LRLISIhvgp25/exec?page=index",
+    "image": "matematica-2026-i.webp"
   },
   {
     "id": 202602,
