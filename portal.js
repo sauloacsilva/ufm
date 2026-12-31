@@ -53,12 +53,12 @@ document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){menu(false);toggle.focus()}})
 const iconFor=i=>`<svg aria-hidden="true" viewBox="0 0 64 64">${areas[i][1]}</svg>`
 function renderFormations(){
-  main.innerHTML='<a class="back" href="index.html#areas">← Todas as áreas</a><h2>Formações de 2026</h2>'+
+  main.innerHTML='<a class="back" href="index.html#areas">← Todas as áreas</a><h2>2026</h2>'+
     '<div class="tools formations">'+formacoesMatematica.map(m=>`
     <article id="material-${m.id}">
       <div class="tool-title">
         ${iconFor(mathArea)}
-        <div><small>Matemática · 2026</small><h3>${m.edition} Formação</h3></div>
+        <h3>${m.edition} Formação</h3>
       </div>
       <div class="tool-body">
         <img src="${m.image}" alt="Capa da formação sobre ${m.title}">
