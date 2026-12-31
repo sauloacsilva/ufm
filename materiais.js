@@ -43,11 +43,31 @@ const areas = [
 ['Planejamento colaborativo','Escolham uma atividade da próxima semana. Identifiquem barreiras na leitura das instruções, no uso dos materiais e na forma de resposta. Distribuam as responsabilidades de apoio e combinem como observar a autonomia.'],
 ['Reconto em diferentes formatos','Leia uma narrativa curta e disponibilize cenas ilustradas com descrição oral. Convide a turma a ordenar os acontecimentos. Cada aluno pode narrar, apontar ou desenhar a sequência. Observe se identifica o problema e a solução.'],
 ['Roteiro visual de tarefas','Apresente a tarefa em três passos com texto e imagem. Permita que o estudante marque cada etapa concluída e indique onde precisa de ajuda. Revise o roteiro com ele após o uso.']],
-['Diversificadas',
+['Iniciação Científica',
 '<path d="M31 56V29M31 29Q7 32 7 9q24-1 24 20ZM31 40q0-25 26-25 0 25-26 25ZM13 56h38"/>',
 ['Projetos interdisciplinares','Escolham um problema observado na escola. Cada área propõe uma pergunta e uma evidência de aprendizagem. Reúnam as contribuições em um produto comum e negociem dois critérios para avaliá-lo.'],
 ['Menos desperdício na escola','Mapeiem onde sobram folhas de papel. Em equipes, estimem a quantidade descartada em um dia e criem uma proposta de reúso. Apresentem as ideias e escolham uma para testar durante uma semana. Comparem os registros.'],
-['Estações de projeto','Monte três estações para investigar, criar e revisar uma ideia. Os grupos circulam deixando um registro em cada etapa. Na volta, cada equipe escolhe uma sugestão recebida e explica como vai incorporá-la.']]
+['Estações de projeto','Monte três estações para investigar, criar e revisar uma ideia. Os grupos circulam deixando um registro em cada etapa. Na volta, cada equipe escolhe uma sugestão recebida e explica como vai incorporá-la.']],
+['Ensino Religioso',
+'<path d="M6 9h34v25H21L10 44V34H6ZM46 22h12v25h-5v9l-11-9H26v-7M15 18h16M15 25h9"/>',
+['Diálogo e diversidade','Compare duas descrições de uma celebração. Identifique expressões que indicam julgamento e reescreva o texto com a equipe em linguagem respeitosa.'],
+['Celebrações da comunidade','Apresente registros de festas religiosas e não religiosas do município. Em grupos, identifiquem os espaços, os símbolos e os participantes de cada festa. Organizem um mural com as descobertas.'],
+['Perguntas anônimas','Recolha perguntas sobre tradições e modos de vida sem solicitar relatos de crenças pessoais. Escolha uma pergunta com a turma e consultem fontes de diferentes comunidades.']],
+['Laboratório de Aprendizagem',
+'<path d="M5 32l13-7 13 7v16l-13 7-13-7ZM5 32l13 7 13-7M18 39v16M34 8l14 22H20Z"/><circle cx="47" cy="45" r="11"/>',
+['Materiais manipuláveis','Resolva uma tarefa com blocos e depois com desenhos. Compare os registros com a equipe e discuta o que cada representação revela sobre o raciocínio do estudante.'],
+['Construções em dupla','Um estudante monta uma figura com peças geométricas e a descreve sem mostrá-la. O colega tenta reproduzi-la. Comparem as figuras e revisem as instruções.'],
+['Registro de estratégias','Ao terminar uma atividade, peça a cada grupo um desenho da solução. Troquem os registros e verifiquem se outra equipe consegue repetir o procedimento.']],
+['Recomposição das Aprendizagens',
+'<path d="M5 53h17V40h17V27h18M8 32 33 7M15 7h18v18"/>',
+['Análise de respostas','Examine respostas anônimas a uma mesma questão. Identifique o que os estudantes já dominam e escolha uma habilidade para retomar em pequenos grupos.'],
+['Localizar informações no texto','Apresente um aviso da escola. Peça à turma que identifique a data e o local do evento e destaque as pistas usadas. Retome as dificuldades e proponha outro aviso para leitura individual.'],
+['Bilhete de saída','Proponha uma questão curta sobre a habilidade trabalhada. Use as respostas para planejar a próxima aula e acompanhe o progresso com uma tarefa semelhante.']],
+['História de Pernambuco',
+'<path d="M5 22 32 6l27 16ZM8 50h48M4 57h56M13 28v16M26 28v16M38 28v16M51 28v16"/>',
+['Fontes para a história local','Escolham uma fotografia antiga de um município pernambucano. Investiguem autoria, data e finalidade. Discutam quais grupos aparecem na imagem e quais vozes faltam.'],
+['Olinda em dois tempos','Compare imagens de uma mesma rua de Olinda em épocas diferentes. Peça à turma que identifique mudanças nas construções, nos transportes e nos usos da rua. Criem legendas com as evidências observadas.'],
+['Mapa de memórias','Marquem no mapa do município lugares citados em relatos de moradores. Comparem as memórias com fotografias e jornais locais. Registrem a origem de cada informação.']]
 ]
 
 const formacoesMatematica = [

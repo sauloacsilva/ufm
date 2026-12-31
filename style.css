@@ -119,9 +119,15 @@ nav a{justify-content:flex-start;padding:14px;font-size:15px}
   background-blend-mode:screen;transition:transform .45s ease;
 }
 .tile:after{background:var(--shade)}
-.tile[data-area="4"],.tile[data-area="5"],.tile[data-area="8"],.tile[data-area="9"]{--photo:url(projetos.webp)}
-.tile[data-area="1"],.tile[data-area="5"],.tile[data-area="9"]{--x:100%}
-.tile[data-area="7"],.tile[data-area="8"],.tile[data-area="9"]{--y:100%}
+.tile[data-area="4"],.tile[data-area="5"],.tile[data-area="8"]{--photo:url(projetos.webp)}
+.tile[data-area="1"],.tile[data-area="5"]{--x:100%}
+.tile[data-area="7"],.tile[data-area="8"]{--y:100%}
+.tile[data-area="9"],.tile[data-area="10"],.tile[data-area="11"]{--photo:url(novas-areas.webp)}
+.tile[data-area="9"]{--y:100%}
+.tile[data-area="11"]{--x:100%}
+.tile[data-area="12"]{--photo:url(recomposicao.webp);--shade:#171952bb}
+.tile[data-area="13"]{--photo:url(pernambuco.webp)}
+.tile[data-area="12"]:before,.tile[data-area="13"]:before{background-size:cover;background-position:right center}
 .tile b{min-height:2.5em;font-size:1.55vw;line-height:1.25;letter-spacing:.09em;max-width:100%;text-wrap:balance}
 .tile>svg{width:3vw;height:auto;stroke-width:2.5}
 .tile span{display:flex;align-items:center;gap:.7em;font-size:clamp(10px,.78vw,20px);font-weight:750;letter-spacing:.06em}

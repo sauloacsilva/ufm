@@ -151,7 +151,8 @@ function render(state={}){
   const layout = [
     [0,'ink'],[1,'blue'],[6,'wide'],
     [2,'sky'],[7,'coral'],[4,'gray'],[5,'blue'],
-    [3,'wide'],[8,'ink'],[9,'coral']
+    [3,'wide'],[8,'ink'],[10,'coral'],
+    [11,'blue'],[9,'gray'],[12,'ink'],[13,'blue']
   ]
   document.querySelector('.mosaic').innerHTML=layout.map(([i,style])=>
     `<a class="tile ${style}" data-area="${i}" href="${files[i]}">
