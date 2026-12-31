@@ -158,15 +158,7 @@ function render(state={}){
        ${iconFor(i)}<b>${areas[i][0]}</b><span>Ver materiais ${arrow}</span>
     </a>`).join('')
 }else if(area>=0)renderArea()
-else if(file==='sobre.html'){
-  main.innerHTML=`<article><h2>O Portal do Professor da UFM</h2>
-    <p>O Portal do Professor da UFM reúne os materiais das formações oferecidas pela CGDE da GRE Metropolitana Norte aos professores do Ensino Fundamental. Aqui, você pode retomar as discussões dos encontros e planejar como trabalhar com sua turma as propostas apresentadas.</p>
-    <p>O acervo também inclui planos de aula, sugestões metodológicas e uma seleção de sites e materiais produzidos por outros educadores e instituições.</p>
-    <h2>Como usar o acervo</h2>
-    <p>Explore as dez áreas do portal ou use a lupa para buscar um tema. Ao escolher uma proposta, adapte as atividades ao ano escolar e às necessidades da sua turma.</p>
-    <p>Use “Imprimir” para levar uma atividade à sala de aula ou “Salvar” para consultá-la depois no mesmo navegador.</p>
-    <a class="back" href="index.html#areas">Conhecer as áreas ${arrow}</a></article>`
-}else if(file!=='ferramentas.html') directory(state)
+else if(['busca.html','salvos.html','sugestoes.html'].includes(file)) directory(state)
   normalizeLinks(main)
 }
 

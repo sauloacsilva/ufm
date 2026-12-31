@@ -210,3 +210,14 @@ body:has(.tools) h1{font-size:clamp(36px,3.4vw,60px);margin-top:12px}
 .formations strong{display:block;color:var(--accent);margin-bottom:8px}
 .formations button{justify-self:start;color:var(--accent);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1000px){.formations{justify-content:start}}
+
+.team h3{margin:28px 0 8px;font-size:19px;color:#ad3244}
+.team dl{margin:0}
+.team dl>div{display:grid;grid-template-columns:40% 1fr;gap:12px;padding:14px 0;line-height:1.5}
+.team dl>div+div{border-top:1px solid #e4e6f2}
+.team dt{font-weight:700}
+.team dd{margin:0;color:#424967}
+@media(max-width:650px){
+  .team dl>div{grid-template-columns:1fr;gap:3px}
+  .team dd{font-size:14px}
+}
