@@ -11,6 +11,7 @@ banner.insertAdjacentHTML('afterbegin', `<header>
 <nav id="menu" aria-label="Principal">
 <a href="index.html">Início</a>
 <a href="index.html#areas">Áreas de ensino</a>
+<a href="ferramentas.html">Ferramentas</a>
 <a href="sugestoes.html">Sugestões e indicações</a>
 <a href="sobre.html">Sobre</a>
 </nav>
@@ -141,7 +142,7 @@ else if(file==='sobre.html'){
     <p>Explore as dez áreas do portal ou use a lupa para buscar um tema. Ao escolher uma proposta, adapte as atividades ao ano escolar e às necessidades da sua turma.</p>
     <p>Use “Imprimir” para levar uma atividade à sala de aula ou “Salvar” para consultá-la depois no mesmo navegador.</p>
     <a class="back" href="index.html#areas">Conhecer as áreas ${arrow}</a></article>`
-}else directory(state)
+}else if(file!=='ferramentas.html') directory(state)
   normalizeLinks(main)
 }
 
@@ -215,7 +216,7 @@ render(history.state || {})
 position(history.state,false)
 if(location.protocol.startsWith('http')){
   history.scrollRestoration='manual'
-  const routes=new Set(['index.html','sobre.html','busca.html','salvos.html','sugestoes.html',...files].map(name=>new URL(pageURL(name),directoryURL).pathname))
+  const routes=new Set(['index.html','sobre.html','busca.html','salvos.html','sugestoes.html','ferramentas.html',...files].map(name=>new URL(pageURL(name),directoryURL).pathname))
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[href]')
     if(!link || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey ||
