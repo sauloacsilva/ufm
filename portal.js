@@ -196,7 +196,7 @@ function render(state={}){
     [3,'wide'],[8,'ink'],[10,'coral'],
     [11,'blue'],[9,'gray'],[12,'ink'],[13,'blue']
   ]
-  document.querySelector('.mosaic').innerHTML=layout.map(([i,style])=>
+  main.querySelector('#areas .mosaic').innerHTML=layout.map(([i,style])=>
     `<a class="tile ${style}" data-area="${i}" href="${files[i]}">
        ${iconFor(i)}<b>${areas[i][0]}</b><span>Ver materiais ${arrow}</span>
     </a>`).join('')
@@ -242,7 +242,7 @@ function position(state,focus){
   if(state?.y!=null)window.scrollTo({top:state.y,behavior:'instant'})
   else if(anchor){
     // Para a seção de áreas, o CSS controla a rolagem e o movimento reduzido.
-    anchor.scrollIntoView({behavior:focus && anchor.id==='areas' ? 'auto' : 'instant'})
+    anchor.scrollIntoView({behavior:focus && ['areas','cgde'].includes(anchor.id) ? 'auto' : 'instant'})
   }
   else if(focus)window.scrollTo({top:0,behavior:'instant'})
 }
@@ -286,7 +286,8 @@ render(history.state || {})
 position(history.state,false)
 if(location.protocol.startsWith('http')){
   history.scrollRestoration='manual'
-  const routes=new Set(['index.html','sobre.html','busca.html','salvos.html','sugestoes.html','ferramentas.html',...files].map(name=>new URL(pageURL(name),directoryURL).pathname))
+  const units=['uea.html','uei.html','ujc.html','relacoes-etnico-raciais.html','napse.html']
+  const routes=new Set(['index.html','sobre.html','busca.html','salvos.html','sugestoes.html','ferramentas.html',...units,...files].map(name=>new URL(pageURL(name),directoryURL).pathname))
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[href]')
     if(!link || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey ||
