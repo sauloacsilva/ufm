@@ -69,7 +69,7 @@ footer{padding:20px 0}
 article,.row{background:white;border-radius:12px;padding:clamp(21px,3vw,40px);box-shadow:0 4px 22px #24295c09}
 article{scroll-margin:24px}
 article+article,.back+article{margin-top:24px}
-article:target{box-shadow:inset 4px 0 var(--red)}
+article:target,article.current-target{box-shadow:inset 4px 0 var(--red)}
 .page button[data-save]{background:#373e88;color:white;padding:12px 20px;border-radius:24px;margin-right:22px}
 .page button:hover,.back:hover,.row:hover{color:#ac2a3d}
 .page button[data-save]:hover{background:#24295c}

@@ -22,11 +22,22 @@ banner.insertAdjacentHTML('afterbegin', `<header>
 </header>`)
 document.body.insertAdjacentHTML('beforeend',`<footer><img src="logos.png" alt="UFM, CGDE, GRE Metropolitana Norte e Secretaria de Educação do Governo de Pernambuco"></footer>`)
 const files = areas.map(([name])=>normalize(name).replaceAll(' ','-')+'.html')
-// O Pages remove a extensão .html ao redirecionar os links internos.
-const slug = location.pathname.split('/').pop() || 'index'
-const file = slug.endsWith('.html') ? slug : slug + '.html'
-const area = files.indexOf(file)
-const main = document.querySelector('main')
+let file, area
+let main = document.querySelector('main')
+const header = document.querySelector('header')
+const directoryURL = new URL('./',location.href)
+const cleanURLs = location.hostname.endsWith('.pages.dev') || location.hostname.endsWith('.workers.dev')
+function pageURL(name){
+  return cleanURLs ? (name==='index.html' ? './' : name.replace(/\.html$/,'')) : name
+}
+function normalizeLinks(root){
+  if(!cleanURLs)return
+  for(const link of root.querySelectorAll('a[href]')){
+    const [name,hash] = link.getAttribute('href').split('#')
+    if(name.endsWith('.html'))link.href=pageURL(name)+(hash?'#'+hash:'')
+  }
+}
+normalizeLinks(header)
 const toggle = document.querySelector('#toggle')
 function menu(open){
   toggle.setAttribute('aria-expanded',String(open))
@@ -35,8 +46,6 @@ function menu(open){
 toggle.onclick=()=>menu(toggle.getAttribute('aria-expanded')!=='true')
 document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){menu(false);toggle.focus()}})
-const active=document.querySelector('nav a[href="'+(area>=0?'index.html#areas':file)+'"]')
-if(active)active.classList.add('active')
 const iconFor=i=>`<svg aria-hidden="true" viewBox="0 0 64 64">${areas[i][1]}</svg>`
 function renderArea(){
   document.querySelector('.heading').insertAdjacentHTML('beforeend',iconFor(area))
@@ -66,14 +75,14 @@ function renderArea(){
   }
   window.onafterprint=()=>main.querySelector('.printing')?.classList.remove('printing')
   updateButtons()
-  document.getElementById(location.hash.slice(1))?.scrollIntoView()
+
 }
 function updateButtons(){
   for(const button of main.querySelectorAll('[data-save]')){
     button.textContent=saved.has(Number(button.dataset.save))?'Remover dos salvos':'Salvar'
   }
 }
-function directory(){
+function directory(state){
   const suggestions=file==='sugestoes.html'
   const favorites=file==='salvos.html'
   main.innerHTML=`<div class="filters">
@@ -83,25 +92,37 @@ function directory(){
     <div id="results" aria-live="polite"></div>`
   const input=main.querySelector('input')
   const select=main.querySelector('select')
+  input.value=state.query || ''
+  select.value=state.filter || ''
   function refresh(){
     const matches=items.filter(m=>(!favorites||saved.has(m.id)) && (!suggestions||m.type===types[2]) &&
       (!select.value||select.value===(suggestions?m.area:m.type)) &&
       normalize([m.area,m.type,m.title,m.body].join(' ')).includes(normalize(input.value)))
     main.querySelector('#results').innerHTML=matches.map(m=>
-      `<a class="row" href="${files[m.a]}#material-${m.id}">${iconFor(m.a)}<div><small>${m.area} · ${m.type}</small>${m.title}</div>${arrow}</a>`).join('')||
+      `<a class="row" href="${pageURL(files[m.a])}#material-${m.id}">${iconFor(m.a)}<div><small>${m.area} · ${m.type}</small>${m.title}</div>${arrow}</a>`).join('')||
       (favorites&&!saved.size?'<p>Use “Salvar” na página de uma disciplina para reunir seus materiais aqui.</p><a class="back" href="index.html#areas">Explorar áreas →</a>':'<p>Nenhum material encontrado. Experimente outro termo ou filtro.</p>')
   }
   input.oninput=select.onchange=refresh
   refresh()
   if(file==='busca.html')input.focus({preventScroll:true})
-  window.addEventListener('pageshow',refresh)
+  normalizeLinks(main)
 }
 window.addEventListener('pageshow',()=>{
   try{saved=new Set(JSON.parse(localStorage.getItem(storageKey)))}catch{}
   updateButtons()
   menu(false)
 })
-if(file==='index.html'){
+function render(state={}){
+  file=main.dataset.page+'.html'
+  area=files.indexOf(file)
+  const current = area>=0 || location.hash==='#areas' ? pageURL('index.html')+'#areas' : pageURL(file)
+  for(const link of header.querySelectorAll('nav a,.actions a')){
+    const selected=link.href===new URL(current,directoryURL).href
+    link.classList.toggle('active',selected && link.closest('nav')!==null)
+    if(selected)link.setAttribute('aria-current',area>=0?'location':'page')
+    else link.removeAttribute('aria-current')
+  }
+  if(file==='index.html'){
   const layout = [
     [0,'ink'],[1,'blue'],[6,'wide'],
     [2,'sky'],[7,'coral'],[4,'gray'],[5,'blue'],
@@ -120,4 +141,89 @@ else if(file==='sobre.html'){
     <p>Explore as dez áreas do portal ou use a lupa para buscar um tema. Ao escolher uma proposta, adapte as atividades ao ano escolar e às necessidades da sua turma.</p>
     <p>Use “Imprimir” para levar uma atividade à sala de aula ou “Salvar” para consultá-la depois no mesmo navegador.</p>
     <a class="back" href="index.html#areas">Conhecer as áreas ${arrow}</a></article>`
-}else directory()
+}else directory(state)
+  normalizeLinks(main)
+}
+
+// Mantém os documentos HTML independentes e reutiliza o cabeçalho e o rodapé.
+const pages = new Map()
+function remember(doc,url){
+  const content=doc.querySelector('main[data-page]')
+  const titleBlock=doc.querySelector('.intro,.heading')
+  if(!content || !titleBlock)throw new Error('Página incompleta')
+  const page={title:doc.title,content:content.cloneNode(true),heading:titleBlock.cloneNode(true)}
+  pages.set(url.pathname,page)
+  return page
+}
+async function loadPage(url){
+  if(pages.has(url.pathname))return pages.get(url.pathname)
+  const response=await fetch(url)
+  if(!response.ok)throw new Error('Página indisponível')
+  const doc=new DOMParser().parseFromString(await response.text(),'text/html')
+  return remember(doc,url)
+}
+function saveView(){
+  history.replaceState({
+    y:scrollY,
+    query:main.querySelector('input')?.value,
+    filter:main.querySelector('select')?.value
+  },'')
+}
+function position(state,focus){
+  const anchor=document.getElementById(location.hash.slice(1))
+  if(anchor)anchor.classList.add("current-target")
+  if(focus && file!=='busca.html'){
+    const target=anchor || banner.querySelector('h1')
+    target.tabIndex=-1
+    target.focus({preventScroll:true})
+  }
+  if(state?.y!=null)window.scrollTo({top:state.y,behavior:'instant'})
+  else if(anchor)anchor.scrollIntoView({behavior:'instant'})
+  else if(focus)window.scrollTo({top:0,behavior:'instant'})
+}
+let navigation=0
+async function navigate(url,restore=false){
+  const request=++navigation
+  try{
+    const page=await loadPage(url)
+    if(request!==navigation)return
+    if(!restore){
+      saveView()
+      if(url.href!==location.href)history.pushState(null,'',url)
+    }
+    const state=restore ? history.state : null
+    const heading=page.heading.cloneNode(true)
+    banner.className=heading.classList.contains('intro')?'hero':'banner'
+    banner.lastElementChild.replaceWith(heading)
+    main.replaceWith(page.content.cloneNode(true))
+    main=document.querySelector('main')
+    document.title=page.title
+    menu(false)
+    render(state || {})
+    position(state,true)
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      main.animate([{opacity:.75},{opacity:1}],{duration:130})
+  }catch(error){
+    if(request===navigation){
+      if(location.href===url.href)location.reload()
+      else location.assign(url)
+    }
+  }
+}
+remember(document,new URL(location.href))
+render(history.state || {})
+position(history.state,false)
+if(location.protocol.startsWith('http')){
+  history.scrollRestoration='manual'
+  const routes=new Set(['index.html','sobre.html','busca.html','salvos.html','sugestoes.html',...files].map(name=>new URL(pageURL(name),directoryURL).pathname))
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[href]')
+    if(!link || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey ||
+      event.shiftKey || event.altKey || link.target || link.hasAttribute('download'))return
+    const url=new URL(link.href)
+    if(url.origin!==location.origin || !routes.has(url.pathname) || url.search)return
+    event.preventDefault()
+    navigate(url)
+  })
+  window.addEventListener('popstate',()=>navigate(new URL(location.href),true))
+}
