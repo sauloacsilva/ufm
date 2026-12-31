@@ -56,7 +56,7 @@ const formacoesMatematica = [
     "edition": "I",
     "title": "Avaliação e proficiência",
     "body": "A formação relacionou a Teoria de Resposta ao Item (TRI) e a Taxonomia de Bloom ao planejamento da recomposição das aprendizagens. O encontro incluiu uma sequência sobre áreas de figuras planas e uma oficina com Plickers.",
-    "url": "https://script.google.com/a/adm.educacao.pe.gov.br/macros/s/AKfycbyfyIAy8MtVjmLo3trRUHT7VVaTJZNu22s3epWtleSiiA6z7G5nMIh5LRLISIhvgp25/exec?page=index",
+    "url": "https://script.google.com/macros/s/AKfycbyfyIAy8MtVjmLo3trRUHT7VVaTJZNu22s3epWtleSiiA6z7G5nMIh5LRLISIhvgp25/exec",
     "image": "matematica-2026-i.webp"
   },
   {
