@@ -69,8 +69,9 @@ const formacoesMatematica = [
   {
     "id": 202603,
     "edition": "III",
-    "title": "III Formação de Matemática",
-    "body": "Entre no Google Drive com uma conta que tenha acesso ao arquivo da formação.",
-    "url": "https://drive.google.com/file/d/1vKpZIcb72CGfJsr4NDnC7BWcfKc8-QNI/view?usp=drive_link"
+    "title": "Da fração à proporção",
+    "body": "A formação explorou a passagem das frações à proporcionalidade por meio da resolução de problemas. Os participantes discutiram a gamificação e as orientações do currículo, com propostas de jogos e atividades para a sala de aula.",
+    "url": "https://drive.google.com/file/d/1vKpZIcb72CGfJsr4NDnC7BWcfKc8-QNI/view?usp=drive_link",
+    "image": "matematica-2026-iii.webp"
   }
 ]
