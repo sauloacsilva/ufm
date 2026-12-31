@@ -113,9 +113,7 @@ window.addEventListener('pageshow',()=>{
   updateButtons()
   menu(false)
 })
-function render(state={}){
-  file=main.dataset.page+'.html'
-  area=files.indexOf(file)
+function updateNavigation(){
   const current = area>=0 || location.hash==='#areas' ? pageURL('index.html')+'#areas' : pageURL(file)
   for(const link of header.querySelectorAll('nav a,.actions a')){
     const selected=link.href===new URL(current,directoryURL).href
@@ -123,6 +121,11 @@ function render(state={}){
     if(selected)link.setAttribute('aria-current',area>=0?'location':'page')
     else link.removeAttribute('aria-current')
   }
+}
+function render(state={}){
+  file=main.dataset.page+'.html'
+  area=files.indexOf(file)
+  updateNavigation()
   if(file==='index.html'){
   const layout = [
     [0,'ink'],[1,'blue'],[6,'wide'],
@@ -179,7 +182,10 @@ function position(state,focus){
     target.focus({preventScroll:true})
   }
   if(state?.y!=null)window.scrollTo({top:state.y,behavior:'instant'})
-  else if(anchor)anchor.scrollIntoView({behavior:'instant'})
+  else if(anchor){
+    // Para a seção de áreas, o CSS controla a rolagem e o movimento reduzido.
+    anchor.scrollIntoView({behavior:focus && anchor.id==='areas' ? 'auto' : 'instant'})
+  }
   else if(focus)window.scrollTo({top:0,behavior:'instant'})
 }
 let navigation=0
@@ -193,6 +199,12 @@ async function navigate(url,restore=false){
       if(url.href!==location.href)history.pushState(null,'',url)
     }
     const state=restore ? history.state : null
+    if(file==='index.html' && page.content.dataset.page==='index'){
+      menu(false)
+      updateNavigation()
+      position(state,true)
+      return
+    }
     const heading=page.heading.cloneNode(true)
     banner.className=heading.classList.contains('intro')?'hero':'banner'
     banner.lastElementChild.replaceWith(heading)
