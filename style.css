@@ -227,3 +227,83 @@ body:has(.tools) h1{font-size:clamp(36px,3.4vw,60px);margin-top:12px}
   .team dl>div{grid-template-columns:1fr;gap:3px}
   .team dd{font-size:14px}
 }
+
+/* Catálogo de indicações */
+body:has(.catalog) .heading{padding:32px 0 40px}
+body:has(.catalog) h1{font-size:clamp(34px,3.8vw,68px);margin-top:14px}
+.catalog{background:#f0f2f8;color:#24295c;min-height:52vh;padding:32px max(var(--edge),(100% - 1350px)/2) 56px}
+.catalog-controls,.catalog-types,.catalog-search,.catalog-info small{display:flex;align-items:center}
+.catalog-controls{gap:14px;margin-bottom:28px;font-size:14px}
+.catalog-types{margin-right:auto;gap:6px}
+.catalog-types button{padding:12px 18px;border-radius:30px;font-weight:700}
+.catalog-types button:hover{background:#e1e4f2}
+.catalog-types button[aria-pressed=true]{background:#303777;color:white}
+.catalog-search{position:relative;width:clamp(210px,24vw,350px)}
+.catalog-search svg{position:absolute;left:14px;width:18px;color:#525878}
+.catalog-controls :is(input,select){height:44px;margin:0;border-color:#cdd1e2;border-radius:10px}
+.catalog-controls input{padding-left:42px}
+.catalog-controls select{width:215px}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.7vw,28px)}
+.catalog-grid>p{grid-column:1/-1}
+.catalog-card{
+  --accent:#ab3047;position:relative;display:grid;grid-template-columns:39% 1fr;
+  gap:6%;align-items:center;padding:clamp(16px,1.5vw,24px);margin:0;
+  border:1px solid #dfe2ee;border-radius:16px;box-shadow:0 5px 15px #24295c09;
+}
+.catalog-card[data-kind=Site]{--accent:#3549a2}
+.catalog-card[data-kind=Recurso]{--accent:#086b65}
+.cover{
+  container-type:inline-size;aspect-ratio:2/3;background-image:url(capas-catalogo.webp);
+  background-size:300% 300%;background-color:#303777;border-radius:3px 6px 6px 3px;
+  box-shadow:1px 2px 0 #cccbd1,2px 3px 0 #f2efe8,3px 4px 0 #424154,3px 7px 10px #10152f32;
+  position:relative;overflow:hidden;
+}
+.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0006,#fff2 3%,#0004 5%,transparent 8%)}
+.cover span{
+  display:block;text-align:center;padding:12% 7% 0 10%;color:white;
+  font-size:15cqw;line-height:1.04;font-weight:800;letter-spacing:-.055em;
+  text-shadow:0 1px 4px #1f172733;text-wrap:balance;
+}
+[data-kind=Livro] .cover span{font:700 17cqw/1.02 Georgia,serif;letter-spacing:-.035em;color:#fff6d8}
+[data-kind=Site] .cover span{padding-top:9%;font-size:14cqw}
+.catalog-info{display:flex;flex-direction:column;align-items:flex-start;align-self:stretch;padding:4px 0}
+.catalog-info small{gap:7px;text-transform:uppercase;font-size:11px;font-weight:750;letter-spacing:.1em;color:var(--accent)}
+.catalog-info small svg{width:16px;height:16px}
+.catalog-info h2{font-size:clamp(19px,1.5vw,24px);line-height:1.15;margin:13px 0 7px;text-wrap:balance}
+.catalog-info p{font-size:14px;color:#4b5068;line-height:1.5;margin:0 0 16px}
+.catalog-info a{margin-top:auto;font-size:13px;color:var(--accent);font-weight:750;gap:6px}
+.catalog-info a svg{width:15px;height:15px;stroke-width:2.3}
+.catalog-info a:after{content:'';position:absolute;inset:0;border-radius:16px}
+.catalog-card:hover,.catalog-card:focus-within{border-color:var(--accent);box-shadow:0 6px 18px #24295c17}
+.catalog-card:hover a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1180px){
+  .catalog{padding-inline:5vw}
+  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catalog-types button{padding-inline:13px}
+}
+@media(max-width:940px){
+  .catalog-controls{flex-wrap:wrap}
+  .catalog-types{width:100%}
+  .catalog-search{flex:1}
+}
+@media(max-width:720px){
+  body:has(.catalog) .heading{padding:24px 0 30px}
+  .catalog{padding-block:22px 36px}
+  .catalog-controls{margin-bottom:18px;gap:10px}
+  .catalog-types{justify-content:space-between;gap:0}
+  .catalog-types button{padding:10px 2.7vw;font-size:clamp(12px,3.5vw,15px)}
+  .catalog-controls select{width:43%;padding-inline:8px}
+  .catalog-search{min-width:0}
+  .catalog-controls input{padding-left:32px;padding-right:4px}
+  .catalog-search svg{left:9px;width:16px}
+  .catalog-grid{grid-template-columns:1fr}
+  .catalog-card{grid-template-columns:min(38%,145px) 1fr}
+}
+@media(max-width:450px){
+  .catalog-controls select,.catalog-search{flex:auto;width:100%}
+}
+@media(max-width:390px){
+  .catalog-types button{padding-inline:2vw}
+  .catalog-card{gap:14px;padding:14px}
+  .catalog-info p{font-size:13px}
+}

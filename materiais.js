@@ -96,3 +96,43 @@ const formacoesMatematica = [
     "image": "matematica-2026-iii.webp"
   }
 ]
+
+// Indicações temporárias. As capas de 1 a 9 seguem a ordem de leitura de capas-catalogo.webp.
+const indicacoes = [
+  {
+    title:'O Alienista', type:'Livro', area:'Português', cover:1,
+    body:'Machado de Assis', url:'https://pt.wikisource.org/wiki/O_Alienista'
+  },
+  {
+    title:'IBGE Educa', type:'Site', area:'Ciências Humanas', cover:2,
+    body:'Mapas e dados sobre a população e o território brasileiro.', url:'https://educa.ibge.gov.br/'
+  },
+  {
+    title:'GeoGebra', type:'Recurso', area:'Matemática', cover:3,
+    body:'Construa figuras e explore ângulos e simetrias.', url:'https://www.geogebra.org/geometry?lang=pt'
+  },
+  {
+    title:'PhET', type:'Recurso', area:'Ciências da Natureza', cover:4,
+    body:'Simulações de física, química e biologia.', url:'https://phet.colorado.edu/pt_BR/'
+  },
+  {
+    title:'Iracema', type:'Livro', area:'Português', cover:5,
+    body:'José de Alencar', url:'https://pt.wikisource.org/wiki/Iracema'
+  },
+  {
+    title:'Museu da Pessoa', type:'Site', area:'Ciências Humanas', cover:6,
+    body:'Histórias de vida contadas por quem as viveu.', url:'https://museudapessoa.org/'
+  },
+  {
+    title:'Portal da OBMEP', type:'Site', area:'Matemática', cover:7,
+    body:'Videoaulas, exercícios e problemas resolvidos.', url:'https://portaldaobmep.impa.br/'
+  },
+  {
+    title:'Dom Casmurro', type:'Livro', area:'Português', cover:8,
+    body:'Machado de Assis', url:'https://pt.wikisource.org/wiki/Dom_Casmurro'
+  },
+  {
+    title:'Stellarium Web', type:'Recurso', area:'Ciências da Natureza', cover:9,
+    body:'Localize planetas e constelações no céu da sua cidade.', url:'https://stellarium.com/sky/'
+  }
+]
