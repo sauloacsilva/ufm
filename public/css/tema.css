@@ -6,5 +6,6 @@
   --red: #fc514e;
   --fundo: #f0f2f8;
   --edge: 7.2vw;
+  --fundo-banner: url(../imagens/marca/fundo.webp);
   --capa: url(../imagens/marca/capa-giz.webp);
 }

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Editor de capas | UFM</title>
+    <link rel="stylesheet" href="public/css/tema.css" />
+    <link rel="stylesheet" href="public/css/catalogo.css" />
+    <style>
+      @font-face {
+        font-family: Montserrat;
+        src: url(public/fontes/montserrat.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--fundo);
+        color: var(--texto);
+        font: 500 15px/1.55 var(--fonte);
+      }
+      main {
+        max-width: 900px;
+        margin: auto;
+        padding: 5vh 5vw;
+      }
+      small {
+        color: var(--destaque);
+        letter-spacing: 0.14em;
+        font-weight: 750;
+      }
+      h1 {
+        margin: 0.2em 0 0.7em;
+        font-size: clamp(28px, 4vw, 42px);
+        letter-spacing: -0.04em;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 45px #27295012;
+      }
+      form {
+        padding: 26px;
+        display: grid;
+        gap: 15px;
+        min-width: 0;
+      }
+      label {
+        display: grid;
+        gap: 4px;
+        font-weight: 700;
+        min-width: 0;
+      }
+      select,
+      input,
+      button {
+        font: inherit;
+        font-weight: 500;
+        min-width: 0;
+        width: 100%;
+        border: 1px solid #ccd2e4;
+        border-radius: 8px;
+        padding: 9px;
+        color: inherit;
+        background: white;
+      }
+      input[type='color'] {
+        height: 43px;
+        padding: 4px;
+      }
+      figure {
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 24px;
+        background: #e3e6f5;
+        margin: 0;
+        padding: 30px 16px;
+        text-align: center;
+      }
+      .cover {
+        width: min(220px, 52vw);
+      }
+      figcaption {
+        font-weight: 700;
+      }
+      button {
+        background: var(--primaria);
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      [hidden] {
+        display: none;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 680px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        figure {
+          order: -1;
+        }
+        .cover {
+          width: 140px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>UFM · USO LOCAL</small>
+      <h1>Editor de capas</h1>
+      <section>
+        <form>
+          <label>Indicação<select id="item"></select></label>
+          <label
+            >Trocar imagem<input
+              id="foto"
+              type="file"
+              accept="image/png,image/webp,image/jpeg,image/svg+xml,image/avif"
+          /></label>
+          <label
+            >Modelo<select id="modo">
+              <option value="logo">Logo inteiro</option>
+              <option value="ilustracao">Ilustração com título</option>
+              <option value="pronta">Capa pronta</option>
+            </select></label
+          >
+          <label>Título na capa<input id="titulo" /></label>
+          <label>Cor do título<input type="color" id="cor" /></label>
+          <label>Cor do fundo<input type="color" id="fundo" /></label>
+          <label
+            >Enquadramento<select id="posicao">
+              <option value="center">Centro</option>
+              <option value="top">Topo</option>
+              <option value="bottom">Base</option>
+              <option value="left">Esquerda</option>
+              <option value="right">Direita</option>
+            </select></label
+          >
+          <button type="button" id="baixar">Baixar catálogo atualizado</button>
+        </form>
+        <figure>
+          <div class="cover"><img alt="" /><span></span></div>
+          <figcaption aria-live="polite"></figcaption>
+        </figure>
+      </section>
+      <p>
+        Escolha as imagens da pasta <code>public/imagens/catalogo/</code>. Para usar uma nova imagem,
+        copie o arquivo para essa pasta antes de selecioná-lo. Use nomes diferentes para cada capa.
+      </p>
+      <p>
+        Você pode editar várias capas antes de baixar. Substitua
+        <code>public/conteudo/catalogo.js</code> pelo arquivo baixado e confira a prévia do portal. As
+        alterações ficam neste navegador até recarregar a página. Nada é enviado automaticamente.
+      </p>
+    </main>
+    <script src="public/conteudo/catalogo.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id)
+      const livro = document.querySelector('.cover'),
+        img = livro.querySelector('img'),
+        texto = livro.querySelector('span'),
+        legenda = document.querySelector('figcaption')
+      const urls = new Map()
+      const atual = () => indicacoes[$('item').value]
+      const campos = ['modo', 'titulo', 'cor', 'fundo', 'posicao']
+      indicacoes.forEach((m, i) => $('item').add(new Option(m.title, i)))
+      function abrir() {
+        const { title, type, capa } = atual()
+        $('foto').value = ''
+        livro.parentElement.dataset.kind = type
+        const valores = {
+          modo: 'pronta',
+          titulo: title,
+          cor: type === 'Livro' ? '#fff6d8' : '#ffffff',
+          fundo: '#ffffff',
+          posicao: 'center',
+          ...capa,
+        }
+        for (const k of campos) $(k).value = valores[k]
+        img.src = urls.get(capa) || 'public/' + capa.imagem
+        mostrar()
+      }
+      function mostrar() {
+        const modo = $('modo').value
+        livro.dataset.modo = modo
+        livro.style.backgroundColor = $('fundo').value
+        img.style.objectPosition = $('posicao').value
+        texto.textContent = $('titulo').value
+        texto.style.color = $('cor').value
+        texto.hidden = modo !== 'ilustracao'
+        for (const k of ['cor', 'titulo']) $(k).parentElement.hidden = texto.hidden
+        $('posicao').parentElement.hidden = modo === 'logo'
+        legenda.textContent = atual().title
+      }
+      for (const k of campos)
+        $(k).oninput = () => {
+          atual().capa[k] = $(k).value
+          mostrar()
+        }
+      $('item').onchange = abrir
+      $('foto').onchange = () => {
+        const f = $('foto').files[0]
+        if (!f) return
+        const { capa } = atual(),
+          path = 'imagens/catalogo/' + f.name
+        if (indicacoes.some((m) => m.capa !== capa && m.capa.imagem === path)) {
+          legenda.textContent = 'Outra capa já usa esse nome. Renomeie a imagem.'
+          return
+        }
+        const url = URL.createObjectURL(f),
+          teste = new Image()
+        teste.onload = () => {
+          if (urls.has(capa)) URL.revokeObjectURL(urls.get(capa))
+          urls.set(capa, url)
+          capa.imagem = path
+          if (atual().capa === capa) {
+            img.src = url
+            mostrar()
+          }
+        }
+        teste.onerror = () => {
+          URL.revokeObjectURL(url)
+          legenda.textContent = 'Não foi possível abrir essa imagem.'
+        }
+        teste.src = url
+      }
+      $('baixar').onclick = () => {
+        const a = document.createElement('a')
+        a.href = URL.createObjectURL(
+          new Blob(['const indicacoes = ' + JSON.stringify(indicacoes, null, 2) + '\n'], {
+            type: 'text/javascript',
+          }),
+        )
+        a.download = 'catalogo.js'
+        a.click()
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+      }
+      document.querySelector('form').onsubmit = (e) => e.preventDefault()
+      abrir()
+    </script>
+  </body>
+</html>

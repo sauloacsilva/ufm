@@ -36,14 +36,24 @@ const { portal, areas, equipe, indicacoes } = runInNewContext(
   {},
   { timeout: 1000 },
 )
-check(portal.rodape)
+check(portal.simbolo)
+const imagens = new Set()
+function individual(path) {
+  assert(path && !imagens.has(path), 'Imagem ausente ou repetida ' + path)
+  check(path)
+  imagens.add(path)
+}
+for (const marca of portal.rodape) individual(marca.foto)
+const unidades = [...read('index.html').matchAll(/data-photo="([^"]+)"/g)]
+assert.equal(unidades.length, portal.unidades.length)
+for (const [, foto] of unidades) individual(foto)
 for (const item of portal.menu) check(item.link)
 for (const slug of portal.unidades) check(slug + '.html')
 const ids = new Set()
 assert.equal(new Set(areas.map((a) => a.slug)).size, areas.length, 'Área duplicada')
 for (const area of areas) {
   check(area.slug + '.html')
-  if (area.photo) check(area.photo)
+  individual(area.photo)
   for (const m of area.materials) {
     assert(Number.isSafeInteger(m.id) && !ids.has(m.id), 'Identificador inválido ou repetido ' + m.id)
     ids.add(m.id)
@@ -58,8 +68,8 @@ for (const area of areas) {
 for (const item of indicacoes) {
   assert(['Site', 'Livro', 'Recurso'].includes(item.type) && item.url, item.title)
   check(item.url)
-  if (item.logo) check(item.logo)
-  else assert(Number.isInteger(item.cover) && item.cover >= 1 && item.cover <= 9, item.title)
+  individual(item.capa.imagem)
+  assert(['logo', 'pronta', 'ilustracao'].includes(item.capa.modo || 'pronta'), item.title)
 }
 for (const person of equipe) {
   if (person.foto) check(person.foto)

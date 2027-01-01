@@ -16,7 +16,7 @@ const banner = document.querySelector('.hero, .banner')
 banner.insertAdjacentHTML(
   'afterbegin',
   `<header>
-<a class="brand" href="index.html" aria-label="${portal.marca}, início"><span></span>${portal.marca}</a>
+<a class="brand" href="index.html" aria-label="${portal.marca}, início"><img src="${portal.simbolo}" alt="">${portal.marca}</a>
 <nav id="menu" aria-label="Principal">
 ${portal.menu.map(({ link, texto }) => `<a href="${link}">${texto}</a>`).join('')}
 </nav>
@@ -29,7 +29,12 @@ ${portal.menu.map(({ link, texto }) => `<a href="${link}">${texto}</a>`).join(''
 )
 document.body.insertAdjacentHTML(
   'beforeend',
-  `<footer><img src="${portal.rodape}" alt="${portal.descricaoRodape}"></footer>`,
+  `<footer><div class="marcas">${portal.rodape
+    .map(
+      ({ foto, nome, largura }) =>
+        `<img src="${foto}" alt="${nome}" style="--largura:${(largura / 939) * 100}%;--proporcao:${largura}/144">`,
+    )
+    .join('')}</div></footer>`,
 )
 const files = areas.map((a) => a.slug + '.html')
 let file, area
@@ -88,12 +93,15 @@ function render(state = {}) {
     </a>`,
       )
       .join('')
-    Array.from(mosaic.children).forEach((tile, i) => {
-      const photo = areas[i].photo
-      if (!photo) return
-      tile.classList.add('custom-photo')
-      tile.style.setProperty('--photo', 'url(' + JSON.stringify(photo) + ')')
-    })
+    const fotos = new Map(areas.map((a) => [a.slug, a]))
+    for (const tile of main.querySelectorAll('.tile')) {
+      const info = fotos.get(tile.dataset.area) || tile.dataset
+      tile.style.setProperty(
+        '--photo',
+        'url(' + JSON.stringify(new URL(info.photo, directoryURL).href) + ')',
+      )
+      tile.style.setProperty('--posicao', info.position || 'center')
+    }
   } else if (area >= 0) renderArea()
   else if (file === 'sobre.html') setupProfiles()
   else if (file === 'sugestoes.html') catalog(state)

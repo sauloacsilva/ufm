@@ -21,9 +21,6 @@
   grid-auto-rows: 24.5vw;
 }
 .tile {
-  --photo: url(../imagens/areas/linguagens.webp);
-  --x: 0%;
-  --y: 0%;
   --tone: #212873;
   --shade: #171952a8;
   flex-direction: column;
@@ -44,48 +41,15 @@
   z-index: -1;
 }
 .tile:before {
-  background: var(--photo) var(--x) var(--y) / 201% 201% no-repeat var(--tone);
+  background: var(--photo) var(--posicao, center) / cover no-repeat var(--tone);
   background-blend-mode: screen;
   transition: transform 0.45s ease;
 }
 .tile:after {
   background: var(--shade);
 }
-.tile[data-area='ciencias-humanas'],
-.tile[data-area='ciencias-da-natureza'],
-.tile[data-area='educadores-de-apoio'] {
-  --photo: url(../imagens/areas/projetos.webp);
-}
-.tile[data-area='matematica'],
-.tile[data-area='ciencias-da-natureza'] {
-  --x: 100%;
-}
-.tile[data-area='biblioteca'],
-.tile[data-area='educadores-de-apoio'] {
-  --y: 100%;
-}
-.tile[data-area='iniciacao-cientifica'],
-.tile[data-area='ensino-religioso'],
-.tile[data-area='laboratorio-de-aprendizagem'] {
-  --photo: url(../imagens/areas/novas-areas.webp);
-}
-.tile[data-area='iniciacao-cientifica'] {
-  --y: 100%;
-}
-.tile[data-area='laboratorio-de-aprendizagem'] {
-  --x: 100%;
-}
 .tile[data-area='recomposicao-das-aprendizagens'] {
-  --photo: url(../imagens/areas/recomposicao.webp);
   --shade: #171952bb;
-}
-.tile[data-area='historia-de-pernambuco'] {
-  --photo: url(../imagens/areas/pernambuco.webp);
-}
-.tile[data-area='recomposicao-das-aprendizagens']:before,
-.tile[data-area='historia-de-pernambuco']:before {
-  background-size: cover;
-  background-position: right center;
 }
 .tile b {
   min-height: 2.5em;
@@ -138,13 +102,8 @@
   color: #ba2133;
 }
 .tile.sky {
-  --photo: url(../imagens/areas/conversacao.webp);
   --tone: #324494;
   --shade: linear-gradient(90deg, #101959ac, transparent 83%);
-}
-.tile.sky:before {
-  background-size: cover;
-  background-position: center;
 }
 .tile.gray {
   --tone: #181825;
@@ -157,22 +116,10 @@
   color: #242339;
 }
 .tile.wide:before {
-  background-size: 100% 100%;
-  background-position: center;
   transform-origin: 70% center;
 }
 .tile.wide:after {
   content: none;
-}
-.tile[data-area='educacao-fisica'] {
-  --photo: url(../imagens/areas/bambole.webp);
-}
-.tile[data-area='biblioteca'] {
-  --photo: url(../imagens/areas/destaques.webp);
-  --x: 86%;
-}
-.tile[data-area='arte'] {
-  --photo: url(../imagens/areas/pintura.webp);
 }
 .tile.wide b {
   max-width: 32%;
@@ -243,24 +190,7 @@
   grid-auto-rows: 29vw;
 }
 .units .tile {
-  --photo: url(../imagens/areas/cgde.webp);
   padding: 4vw;
-}
-.units .tile:before {
-  background-size: 301% 202%;
-}
-.units .tile:nth-child(2) {
-  --x: 50%;
-}
-.units .tile:nth-child(3) {
-  --x: 100%;
-}
-.units .tile:nth-child(4) {
-  --y: 100%;
-}
-.units .wide:before {
-  background-size: 151% 202%;
-  background-position: right bottom;
 }
 .units b {
   min-height: 4.25em;
@@ -304,9 +234,4 @@
   .banner:has([href$='#cgde']) h1 {
     font-size: clamp(23px, 5.2vw, 40px);
   }
-}
-
-#areas .custom-photo:before {
-  background-size: cover;
-  background-position: center;
 }

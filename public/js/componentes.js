@@ -85,6 +85,26 @@ function catalog(state) {
   const select = main.querySelector('select')
   const buttons = main.querySelectorAll('[data-type]')
   const grid = main.querySelector('.catalog-grid')
+  const modelo = main.querySelector('#modelo-livro')
+  function montarCapa({ title, capa }) {
+    const livro = modelo.content.firstElementChild.cloneNode(true)
+    const imagem = livro.querySelector('img')
+    const titulo = livro.querySelector('span')
+    livro.dataset.modo = capa.modo || 'pronta'
+    livro.style.backgroundColor = capa.fundo || '#fff'
+    imagem.src = capa.imagem
+    imagem.style.objectPosition = capa.posicao || 'center'
+    titulo.textContent = capa.titulo ?? title
+    titulo.hidden = capa.modo !== 'ilustracao'
+    titulo.style.color = capa.cor || ''
+    imagem.onerror = () => {
+      imagem.hidden = true
+      livro.style.backgroundColor = '#303777'
+      titulo.hidden = false
+      titulo.style.color = 'white'
+    }
+    return livro
+  }
   const actions = { Livro: 'Ler livro', Site: 'Visitar site', Recurso: 'Abrir recurso' }
   const icons = {
     Livro: '<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
@@ -112,13 +132,6 @@ function catalog(state) {
         .map(
           (m) => `
       <article class="catalog-card" data-kind="${m.type}">
-        ${
-          m.logo
-            ? `<div class="cover logo-cover" aria-hidden="true"><img class="catalog-logo" src="${m.logo}" alt=""></div>`
-            : `<div class="cover" aria-hidden="true" style="background-position:${((m.cover - 1) % 3) * 50}% ${Math.floor((m.cover - 1) / 3) * 50}%">
-          <span>${m.title}</span>
-        </div>`
-        }
         <div class="catalog-info">
           <small><svg aria-hidden="true" viewBox="0 0 24 24">${icons[m.type]}</svg>${m.type}</small>
           <h2>${m.title}</h2>
@@ -130,6 +143,7 @@ function catalog(state) {
       </article>`,
         )
         .join('') || '<p>Nenhuma indicação encontrada. Experimente outro termo ou filtro.</p>'
+    grid.querySelectorAll('.catalog-card').forEach((card, i) => card.prepend(montarCapa(matches[i])))
   }
   for (const button of buttons)
     button.onclick = () => {

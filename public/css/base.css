@@ -44,7 +44,7 @@ svg {
   background:
     linear-gradient(180deg, #301029aa, transparent var(--top)),
     linear-gradient(90deg, #22102c66, transparent 62%),
-    var(--capa) left top/290% auto #47152e;
+    var(--fundo-banner) left top/100% auto #47152e;
   position: relative;
   isolation: isolate;
 }
@@ -76,8 +76,8 @@ header {
   letter-spacing: 0.04em;
   gap: 5px;
 }
-.brand span {
-  background: url(../imagens/marca/logos.png) -41px -11px/590px auto;
+.brand img {
+  object-fit: contain;
   width: 40px;
   height: 49px;
   filter: brightness(0) invert(1);
@@ -169,8 +169,17 @@ footer {
   text-align: center;
   padding: 42px 0;
 }
-footer img {
+footer .marcas {
   width: min(94%, 941px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.marcas img {
+  width: var(--largura);
+  aspect-ratio: var(--proporcao);
+  object-fit: contain;
 }
 h2 {
   letter-spacing: -0.04em;
@@ -276,7 +285,7 @@ select {
   padding: 0 var(--edge);
   background:
     linear-gradient(100deg, #28112ade, #90223c77),
-    var(--capa) left center/300% auto;
+    var(--fundo-banner) left center/104% auto;
 }
 .heading .kicker {
   width: fit-content;

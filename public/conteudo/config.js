@@ -1,8 +1,16 @@
 const portal = {
   marca: 'UFM',
-  rodape: 'imagens/marca/logos.png',
-  descricaoRodape:
-    'UFM, CGDE, GRE Metropolitana Norte e Secretaria de Educação do Governo de Pernambuco',
+  simbolo: 'imagens/marca/simbolo.png',
+  rodape: [
+    { foto: 'imagens/marca/ufm.png', nome: 'UFM', largura: 99 },
+    { foto: 'imagens/marca/cgde.png', nome: 'CGDE', largura: 95 },
+    { foto: 'imagens/marca/gre.png', nome: 'GRE Metropolitana Norte', largura: 120 },
+    {
+      foto: 'imagens/marca/pernambuco.png',
+      nome: 'Secretaria de Educação do Governo de Pernambuco',
+      largura: 311,
+    },
+  ],
   menu: [
     {
       link: 'index.html',

@@ -26,7 +26,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/portugues.webp',
+    position: 'center',
     style: 'ink',
   },
   {
@@ -65,7 +66,8 @@ const areas = [
         type: 'Formação',
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/matematica.webp',
+    position: 'center',
     style: 'blue',
   },
   {
@@ -95,7 +97,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/educacao-fisica.webp',
+    position: 'center',
     style: 'wide',
   },
   {
@@ -125,7 +128,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/ingles.webp',
+    position: 'center',
     style: 'sky',
   },
   {
@@ -155,7 +159,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/biblioteca.webp',
+    position: 'center',
     style: 'coral',
   },
   {
@@ -185,7 +190,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/ciencias-humanas.webp',
+    position: 'center',
     style: 'gray',
   },
   {
@@ -215,7 +221,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/ciencias-da-natureza.webp',
+    position: 'center',
     style: 'blue',
   },
   {
@@ -245,7 +252,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/arte.webp',
+    position: 'center',
     style: 'wide',
   },
   {
@@ -275,7 +283,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/educadores-de-apoio.webp',
+    position: 'center',
     style: 'ink',
   },
   {
@@ -305,7 +314,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/ensino-religioso.webp',
+    position: 'center',
     style: 'coral',
   },
   {
@@ -335,7 +345,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/laboratorio-de-aprendizagem.webp',
+    position: 'center',
     style: 'blue',
   },
   {
@@ -365,7 +376,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/iniciacao-cientifica.webp',
+    position: 'center',
     style: 'gray',
   },
   {
@@ -395,7 +407,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/recomposicao-das-aprendizagens.webp',
+    position: 'right center',
     style: 'ink',
   },
   {
@@ -425,7 +438,8 @@ const areas = [
         example: true,
       },
     ],
-    photo: '',
+    photo: 'imagens/areas/historia-de-pernambuco.webp',
+    position: 'center',
     style: 'blue',
   },
 ]
