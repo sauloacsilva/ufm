@@ -176,6 +176,39 @@ window.addEventListener('pageshow',()=>{
   updateButtons()
   menu(false)
 })
+function setupProfiles(){
+  const dialog=main.querySelector('.profile')
+  const portrait=dialog.querySelector('.portrait')
+  const education=dialog.querySelector('.education')
+  const resume=dialog.querySelector('.resume')
+  for(const button of main.querySelectorAll('.technicians button')){
+    button.onclick=()=>{
+      const {foto,bio,formacao,curriculo}=button.dataset
+      const name=button.textContent
+      dialog.querySelector('h2').textContent=name
+      dialog.querySelector('.bio').textContent=bio
+      portrait.textContent=name.split(' ').map(part=>part[0]).join('')
+      if(foto){
+        const photo=new Image()
+        photo.alt=''
+        photo.onerror=()=>photo.remove()
+        photo.src=foto
+        portrait.append(photo)
+      }
+      education.hidden=!formacao
+      education.querySelector('p').textContent=formacao
+      resume.hidden=!curriculo
+      if(curriculo)resume.href=curriculo
+      else resume.removeAttribute('href')
+      dialog.showModal()
+    }
+  }
+  dialog.addEventListener('click',event=>{
+    if(event.target!==dialog)return
+    const {top,bottom,left,right}=dialog.getBoundingClientRect()
+    if(event.clientX<left || event.clientX>right || event.clientY<top || event.clientY>bottom)dialog.close()
+  })
+}
 function updateNavigation(){
   const current = area>=0 || location.hash==='#areas' ? pageURL('index.html')+'#areas' : pageURL(file)
   for(const link of header.querySelectorAll('nav a,.actions a')){
@@ -201,6 +234,7 @@ function render(state={}){
        ${iconFor(i)}<b>${areas[i][0]}</b><span>Ver materiais ${arrow}</span>
     </a>`).join('')
 }else if(area>=0)renderArea()
+else if(file==='sobre.html')setupProfiles()
 else if(file==='sugestoes.html')catalog(state)
 else if(['busca.html','salvos.html'].includes(file)) directory(state)
   normalizeLinks(main)

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sobre o portal | UFM</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script defer src="materiais.js?v=7"></script>
-<script defer src="portal.js?v=8"></script>
+<script defer src="portal.js?v=9"></script>
 </head>
 <body id="inicio">
 <div class="banner">
@@ -25,17 +25,27 @@
       <div><dt>Allana Figueiredo</dt><dd>UFM</dd></div>
       <div><dt>Roumeyne Medeiros</dt><dd>CGDE</dd></div>
     </dl>
-    <h3>Responsável / Pasta</h3>
-    <dl>
-      <div><dt>Saulo Coimbra</dt><dd>Matemática</dd></div>
-      <div><dt>Ana Rosemary</dt><dd>Educadores de Apoio / Matemática</dd></div>
-      <div><dt>Gerdna Martins</dt><dd>Língua Portuguesa / Língua Inglesa</dd></div>
-      <div><dt>Luiz Carlos</dt><dd>Ciências Humanas</dd></div>
-      <div><dt>Leonildo Galdino</dt><dd>Arte / Biblioteca</dd></div>
-      <div><dt>José Neilton</dt><dd>História de Pernambuco / Ensino Religioso</dd></div>
-      <div><dt>Túlio Bernardo</dt><dd>Iniciação Científica / Laboratório de Aprendizagens</dd></div>
-      <div><dt>Vicktor Hugo</dt><dd>Educação Física</dd></div>
-    </dl>
+    <h3>Equipe Técnica</h3>
+    <div class="technicians">
+      <!-- Preencha data-foto, data-formacao e data-curriculo quando disponíveis. -->
+      <button type="button" aria-haspopup="dialog" data-foto="" data-formacao="" data-curriculo="" data-bio="Atua com os Educadores de Apoio e na área de Matemática.">Ana Rosemary</button>
+      <button type="button" aria-haspopup="dialog" data-foto="" data-formacao="" data-curriculo="" data-bio="Atua nas áreas de Língua Portuguesa e Língua Inglesa.">Gerdna Martins</button>
+      <button type="button" aria-haspopup="dialog" data-foto="" data-formacao="" data-curriculo="" data-bio="Atua nas áreas de História de Pernambuco e Ensino Religioso.">José Neilton</button>
+      <button type="button" aria-haspopup="dialog" data-foto="" data-formacao="" data-curriculo="" data-bio="Atua nas áreas de Arte e Biblioteca.">Leonildo Galdino</button>
+      <button type="button" aria-haspopup="dialog" data-foto="" data-formacao="" data-curriculo="" data-bio="Atua na área de Ciências Humanas.">Luiz Carlos</button>
+      <button type="button" aria-haspopup="dialog" data-foto="" data-formacao="" data-curriculo="" data-bio="Atua na área de Matemática.">Saulo Coimbra</button>
+      <button type="button" aria-haspopup="dialog" data-foto="" data-formacao="" data-curriculo="" data-bio="Atua em Iniciação Científica e no Laboratório de Aprendizagens.">Túlio Bernardo</button>
+      <button type="button" aria-haspopup="dialog" data-foto="" data-formacao="" data-curriculo="" data-bio="Atua na área de Educação Física.">Vicktor Hugo</button>
+    </div>
+    <dialog class="profile" aria-labelledby="profile-name">
+      <form method="dialog"><button aria-label="Fechar perfil" autofocus>×</button></form>
+      <div class="portrait" aria-hidden="true"></div>
+      <small>Equipe Técnica</small>
+      <h2 id="profile-name"></h2>
+      <p class="bio"></p>
+      <div class="education"><strong>Formação acadêmica</strong><p></p></div>
+      <a class="resume" target="_blank" rel="noopener noreferrer">Ver currículo ↗</a>
+    </dialog>
   </article>
 </main>
 </body>
