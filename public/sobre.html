@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sobre o portal | UFM</title>
+    <link rel="stylesheet" href="css/tema.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/inicio.css" />
+    <link rel="stylesheet" href="css/ferramentas.css" />
+    <link rel="stylesheet" href="css/equipe.css" />
+    <link rel="stylesheet" href="css/catalogo.css" />
+    <link rel="stylesheet" href="css/personalizar.css" />
+    <script defer src="conteudo/config.js"></script>
+    <script defer src="conteudo/areas.js"></script>
+    <script defer src="conteudo/equipe.js"></script>
+    <script defer src="conteudo/catalogo.js"></script>
+    <script defer src="js/componentes.js"></script>
+    <script defer src="js/portal.js"></script>
+  </head>
+  <body id="inicio">
+    <div class="banner">
+      <div class="heading">
+        <a class="kicker" href="index.html#areas">Ensino Fundamental</a>
+        <h1>Sobre o portal<span>.</span></h1>
+      </div>
+    </div>
+    <main data-page="sobre" class="page">
+      <article>
+        <h2>O Portal do Professor da UFM</h2>
+        <p>
+          O Portal do Professor da UFM reúne os materiais das formações oferecidas pela CGDE da GRE
+          Metropolitana Norte aos professores do Ensino Fundamental. Aqui, você pode retomar as
+          discussões dos encontros e planejar como trabalhar com sua turma as propostas apresentadas.
+        </p>
+        <p>
+          O acervo também inclui planos de aula, sugestões metodológicas e uma seleção de sites e
+          materiais produzidos por outros educadores e instituições.
+        </p>
+        <a class="back" href="index.html#areas">Conhecer as áreas <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="team" aria-labelledby="team-title">
+        <h2 id="team-title">Nossa equipe</h2>
+        <dl>
+          <div>
+            <dt>Allana Figueiredo</dt>
+            <dd>UFM</dd>
+          </div>
+          <div>
+            <dt>Roumeyne Medeiros</dt>
+            <dd>CGDE</dd>
+          </div>
+        </dl>
+        <h3>Equipe Técnica</h3>
+        <div class="technicians"></div>
+        <dialog class="profile" aria-labelledby="profile-name">
+          <form method="dialog"><button aria-label="Fechar perfil" autofocus>×</button></form>
+          <div class="portrait" aria-hidden="true"></div>
+          <small>Equipe Técnica</small>
+          <h2 id="profile-name"></h2>
+          <p class="bio"></p>
+          <div class="education">
+            <strong>Formação acadêmica</strong>
+            <p></p>
+          </div>
+          <a class="resume" target="_blank" rel="noopener noreferrer">Ver currículo ↗</a>
+        </dialog>
+      </article>
+    </main>
+  </body>
+</html>

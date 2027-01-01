@@ -1,0 +1,10 @@
+:root {
+  --fonte: Montserrat, sans-serif;
+  --texto: #24295c;
+  --primaria: #373e88;
+  --destaque: #ad3244;
+  --red: #fc514e;
+  --fundo: #f0f2f8;
+  --edge: 7.2vw;
+  --capa: url(../imagens/marca/capa-giz.webp);
+}

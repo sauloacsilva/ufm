@@ -1,0 +1,477 @@
+@font-face {
+  font-family: Montserrat;
+  src: url(../fontes/montserrat.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font: 500 16px var(--fonte);
+  color: white;
+}
+a,
+button {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero {
+  padding: 0 var(--edge);
+  --top: clamp(80px, 6.8vw, 115px);
+  background:
+    linear-gradient(180deg, #301029aa, transparent var(--top)),
+    linear-gradient(90deg, #22102c66, transparent 62%),
+    var(--capa) left top/290% auto #47152e;
+  position: relative;
+  isolation: isolate;
+}
+.hero:before {
+  content: '';
+  position: absolute;
+  inset: var(--top) 0 0 9%;
+  background: var(--capa) right center/100% 100% no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
+  z-index: -1;
+}
+header,
+nav,
+.actions,
+.brand {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  height: clamp(80px, 6.8vw, 115px);
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #ffffff36;
+}
+.brand {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  gap: 5px;
+}
+.brand span {
+  background: url(../imagens/marca/logos.png) -41px -11px/590px auto;
+  width: 40px;
+  height: 49px;
+  filter: brightness(0) invert(1);
+}
+nav {
+  gap: 3vw;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+nav > * {
+  position: relative;
+}
+.active:after {
+  content: '';
+  background: var(--red);
+  height: 3px;
+  position: absolute;
+  bottom: -11px;
+  width: 24px;
+}
+.actions a + a {
+  margin-left: 22px;
+  padding-left: 22px;
+  border-left: 1px solid #fff6;
+}
+nav > *:hover,
+.actions :is(a, button):hover {
+  color: #ff9b92;
+}
+.intro {
+  min-height: 35.8vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3vw 0;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(12px, 1vw, 18px);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+.kicker:before {
+  content: '';
+  width: 42px;
+  height: 3px;
+  background: var(--red);
+}
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  font-size: 5.95vw;
+  line-height: 0.99;
+  margin: 1.35vw 0;
+}
+h1 span {
+  color: var(--red);
+}
+.intro p {
+  font-size: clamp(16px, 1.35vw, 28px);
+  line-height: 1.55;
+  width: 26em;
+  max-width: 31vw;
+  margin: 0 0 2.15vw;
+}
+.cta {
+  background: var(--red);
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 45px;
+  padding: 17px 29px;
+  gap: 20px;
+  transition: background 0.2s;
+}
+.cta:hover {
+  background: #d73440;
+}
+.cta svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.3;
+}
+footer {
+  text-align: center;
+  padding: 42px 0;
+}
+footer img {
+  width: min(94%, 941px);
+}
+h2 {
+  letter-spacing: -0.04em;
+  margin: 10px 0 20px;
+}
+input,
+select {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: white;
+  padding: 12px;
+  border: 1px solid #b9bdd8;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+@media (max-width: 1000px) {
+  body {
+    --edge: 5vw;
+  }
+  nav {
+    gap: 20px;
+  }
+  header {
+    font-size: 14px;
+  }
+  .intro p {
+    font-size: 15px;
+    max-width: 32vw;
+    margin: 16px 0;
+  }
+}
+@media (max-width: 800px) {
+  header {
+    height: 72px;
+  }
+
+  .actions a + a {
+    margin-left: 12px;
+    padding-left: 12px;
+  }
+  .brand {
+    font-size: 23px;
+    gap: 0;
+  }
+  .hero {
+    background:
+      linear-gradient(180deg, transparent calc(72px + 52vw), #32142d calc(72px + 57vw)),
+      var(--capa) right 72px/145% auto no-repeat,
+      linear-gradient(100deg, #301029, #842439);
+  }
+  .hero:before {
+    display: none;
+  }
+  .intro {
+    padding: 60vw 0 34px;
+  }
+  .intro p {
+    max-width: 100%;
+  }
+  h1 {
+    font-size: 8vw;
+    margin: 20px 0;
+  }
+}
+@media (max-width: 600px) {
+  header {
+    font-size: 12px;
+    border: none;
+  }
+  .actions svg {
+    width: 18px;
+  }
+  h1 {
+    font-size: 13vw;
+    margin: 14px 0;
+  }
+  .intro p {
+    max-width: 100%;
+    font-size: 15px;
+    margin: 15px 0 22px;
+  }
+  .kicker {
+    font-size: 10px;
+  }
+  .cta {
+    font-size: 14px;
+    padding: 14px 23px;
+  }
+  footer {
+    padding: 20px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+#toggle {
+  display: none;
+}
+.banner {
+  padding: 0 var(--edge);
+  background:
+    linear-gradient(100deg, #28112ade, #90223c77),
+    var(--capa) left center/300% auto;
+}
+.heading .kicker {
+  width: fit-content;
+}
+.heading {
+  position: relative;
+  padding: 48px 0 54px;
+}
+.heading h1 {
+  font-size: clamp(34px, 4.5vw, 82px);
+  margin: 19px 0 0;
+  max-width: 82%;
+  line-height: 1.05;
+}
+.heading svg {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12%;
+  height: auto;
+  max-width: 145px;
+  stroke-width: 1.4;
+  color: #ff9991;
+}
+.page {
+  background: #f5f6fb;
+  color: var(--texto);
+  padding: 42px max(var(--edge), (100% - 950px)/2) 55px;
+  min-height: 42vh;
+}
+.page p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: #353950;
+  margin: 0 0 22px;
+}
+.page small {
+  display: block;
+  color: var(--destaque);
+  font-weight: 700;
+  line-height: 1.6;
+}
+.back,
+.page button {
+  font-weight: 700;
+  font-size: 15px;
+  color: #373e88;
+}
+article,
+.row {
+  background: white;
+  border-radius: 12px;
+  padding: clamp(21px, 3vw, 40px);
+  box-shadow: 0 4px 22px #24295c09;
+}
+article {
+  scroll-margin: 24px;
+}
+article + article,
+.back + article {
+  margin-top: 24px;
+}
+article:target,
+article.current-target {
+  box-shadow: inset 4px 0 var(--red);
+}
+.page button[data-save] {
+  background: var(--primaria);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 24px;
+  margin-right: 22px;
+}
+.page button:hover,
+.back:hover,
+.row:hover {
+  color: #ac2a3d;
+}
+.page button[data-save]:hover {
+  background: #24295c;
+}
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.filters select {
+  max-width: 280px;
+}
+.row {
+  display: flex;
+  justify-content: flex-start;
+  gap: 22px;
+  margin: 12px 0;
+  padding: 22px 28px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.row svg:first-child {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+.row svg:last-child {
+  margin-left: auto;
+  flex: none;
+}
+@media (max-width: 1100px) {
+  #toggle {
+    display: flex;
+    margin-left: 22px;
+  }
+  nav {
+    display: none;
+    transform: none;
+    top: 64px;
+    left: auto;
+    right: var(--edge);
+    background: #302044;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px #14081f44;
+    z-index: 3;
+  }
+  nav.open {
+    display: grid;
+    gap: 0;
+  }
+  nav a {
+    justify-content: flex-start;
+    padding: 14px;
+    font-size: 15px;
+  }
+  .active:after {
+    display: none;
+  }
+  .active {
+    color: #ff9991;
+  }
+}
+@media (max-width: 650px) {
+  .heading {
+    padding: 30px 0;
+  }
+  .heading svg {
+    width: 16%;
+  }
+  .page {
+    padding-block: 26px;
+  }
+  .page p {
+    font-size: 15px;
+  }
+  .page button {
+    font-size: 13px;
+  }
+  .page button[data-save] {
+    margin-right: 12px;
+    padding: 12px 16px;
+  }
+  .filters {
+    display: block;
+  }
+  .filters select {
+    max-width: none;
+  }
+  .row {
+    gap: 12px;
+    padding: 16px;
+    font-size: 14px;
+  }
+  .row svg:first-child {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media print {
+  .banner header,
+  .heading svg,
+  .page button,
+  footer,
+  .back,
+  .page:has(.printing) article:not(.printing) {
+    display: none;
+  }
+  .banner,
+  .page,
+  article {
+    background: white;
+    color: black;
+    box-shadow: none;
+    padding: 0;
+  }
+  .heading {
+    padding: 0 0 20px;
+  }
+}
