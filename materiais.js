@@ -104,12 +104,16 @@ const indicacoes = [
     body:'Machado de Assis', url:'https://pt.wikisource.org/wiki/O_Alienista'
   },
   {
-    title:'IBGE Educa', type:'Site', area:'Ciências Humanas', cover:2,
+    title:'IBGE Educa', type:'Site', area:'Ciências Humanas', logo:'ibge-educa.svg',
     body:'Mapas e dados sobre a população e o território brasileiro.', url:'https://educa.ibge.gov.br/'
   },
   {
-    title:'GeoGebra', type:'Recurso', area:'Matemática', cover:3,
+    title:'GeoGebra', type:'Recurso', area:'Matemática', logo:'geogebra.png',
     body:'Construa figuras e explore ângulos e simetrias.', url:'https://www.geogebra.org/geometry?lang=pt'
+  },
+  {
+    title:'MEC Livros', type:'Site', area:'Biblioteca', logo:'meclivros.png',
+    body:'Leia gratuitamente obras literárias na biblioteca digital do Ministério da Educação.', url:'https://meclivros.mec.gov.br/'
   },
   {
     title:'PhET', type:'Recurso', area:'Ciências da Natureza', cover:4,

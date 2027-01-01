@@ -128,9 +128,10 @@ function catalog(state){
       normalize([m.title,m.body,m.type,m.area].join(' ')).includes(query))
     grid.innerHTML=matches.map(m=>`
       <article class="catalog-card" data-kind="${m.type}">
-        <div class="cover" aria-hidden="true" style="background-position:${(m.cover-1)%3*50}% ${Math.floor((m.cover-1)/3)*50}%">
+        ${m.logo ? `<img class="catalog-logo" src="${m.logo}" alt="">` :
+        `<div class="cover" aria-hidden="true" style="background-position:${(m.cover-1)%3*50}% ${Math.floor((m.cover-1)/3)*50}%">
           <span>${m.title}</span>
-        </div>
+        </div>`}
         <div class="catalog-info">
           <small><svg aria-hidden="true" viewBox="0 0 24 24">${icons[m.type]}</svg>${m.type}</small>
           <h2>${m.title}</h2>
